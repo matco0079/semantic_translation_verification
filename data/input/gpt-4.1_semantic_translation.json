@@ -1,0 +1,772 @@
+[
+  {
+    "block_id": 0,
+    "original_block": "I can't wake them up.\nYou can't wake up who?",
+    "translated_block": "Je n’arrive pas à les réveiller.  \nTu n’arrives pas à réveiller qui ?"
+  },
+  {
+    "block_id": 1,
+    "original_block": "There a overdose in the burbs?",
+    "translated_block": "Y a une overdose en banlieue ?"
+  },
+  {
+    "block_id": 2,
+    "original_block": "Hm,\naddress?",
+    "translated_block": "Hum,  \nadresse ?"
+  },
+  {
+    "block_id": 3,
+    "original_block": "22 Charles.",
+    "translated_block": "22, rue Charles."
+  },
+  {
+    "block_id": 4,
+    "original_block": "Say that again?",
+    "translated_block": "Tu viens vraiment de dire ça ?"
+  },
+  {
+    "block_id": 5,
+    "original_block": "22 Charles.",
+    "translated_block": "22, rue Charles."
+  },
+  {
+    "block_id": 6,
+    "original_block": "Hey.",
+    "translated_block": "Hé !"
+  },
+  {
+    "block_id": 7,
+    "original_block": "Where's the child?\nWhere's the child?",
+    "translated_block": "Où est le gosse ?!\nOù est le gosse ?!"
+  },
+  {
+    "block_id": 8,
+    "original_block": "Auntie?",
+    "translated_block": "Tata ?"
+  },
+  {
+    "block_id": 9,
+    "original_block": "Come here.\nI got her.\nHey,\nHey.\nI got her, it's okay.\nI got you.",
+    "translated_block": "Viens ici.  \nJe l’ai.  \nHé,  \nHé.  \nJe l’ai, tout va bien.  \nJe suis là, c’est fini."
+  },
+  {
+    "block_id": 10,
+    "original_block": "And it's a gorgeous day here in Seattle.\nLet's take a look at our current conditions.\nThe north winds are comin' in at around five miles an hour.\nWe're above the average temperatures of the year.\n42 and to almost 48 for every close victory is close.",
+    "translated_block": "C’est une magnifique journée ici à Seattle.  \nJetons un œil à nos conditions actuelles.  \nLe vent du nord souffle à environ huit kilomètres à l’heure.  \nLes températures sont au-dessus de la moyenne annuelle.  \nEntre 6 et presque 9 degrés, chaque victoire sur le fil reste très disputée."
+  },
+  {
+    "block_id": 11,
+    "original_block": "You guys know pizza parties are more fun than anything.\nYeah?\nYeah, pepperoni.\npepperoni!\nAnd a veggie,\nyay!",
+    "translated_block": "Vous savez que les soirées pizza, c’est ce qu’il y a de plus fun.  \nOuais ?  \nOuais, pepperoni.  \nPepperoni !  \nEt une végétarienne,  \ntrop cool !"
+  },
+  {
+    "block_id": 12,
+    "original_block": "Hey, thanks again for all your support.",
+    "translated_block": "Salut, merci encore pour tout ton soutien, ça me touche vraiment."
+  },
+  {
+    "block_id": 13,
+    "original_block": "I just wish there was more I could do.",
+    "translated_block": "J'aimerais tellement pouvoir en faire davantage."
+  },
+  {
+    "block_id": 14,
+    "original_block": "Are you kidding?\nWe have the best practice facilities,\nnew equipment and uniforms.",
+    "translated_block": "Tu rigoles ?  \nOn a les meilleures installations d’entraînement,  \ndu matériel tout neuf et des nouveaux maillots."
+  },
+  {
+    "block_id": 15,
+    "original_block": "So,\ncoach,\nnext time,\nfirst place, huh?",
+    "translated_block": "Alors,  \ncoach,  \nla prochaine fois,  \npremière place, hein ?"
+  },
+  {
+    "block_id": 16,
+    "original_block": "My man.",
+    "translated_block": "Mon gars."
+  },
+  {
+    "block_id": 17,
+    "original_block": "The usual.",
+    "translated_block": "Comme d’habitude."
+  },
+  {
+    "block_id": 18,
+    "original_block": "How you doin', sweetheart?\nHuh?\nNo man, no.\nI ain't gonna make it.",
+    "translated_block": "Alors, comment tu vas, ma belle ?\nHein ?\nNon, mec, non.\nJe vais pas tenir, là."
+  },
+  {
+    "block_id": 19,
+    "original_block": "Oh yeah.\nThat's right.\nYeah, that's what I'm talkin' about.\nOh yeah.\nFuck, wait, wait, wait, wait.\nHey, hey, hey!\nShit, shit!\n♪ Let me see what you got",
+    "translated_block": "Oh ouais.  \nC'est ça.  \nOuais, c'est ça que j'aime.  \nOh ouais.  \nPutain, attends, attends, attends, attends.  \nEh, eh, eh !  \nMerde, merde !  \n♪ Montre-moi ce que t'as"
+  },
+  {
+    "block_id": 20,
+    "original_block": "Creme brulee.",
+    "translated_block": "Crème brûlée."
+  },
+  {
+    "block_id": 21,
+    "original_block": "Cream, vanilla, salt, eggs, sugar.\nIt's so simple.\nIt's exquisite.",
+    "translated_block": "Crème, vanille, sel, œufs, sucre.  \nC’est si simple.  \nC’est sublime."
+  },
+  {
+    "block_id": 22,
+    "original_block": "You wanna get him on the phone?",
+    "translated_block": "Tu veux l’avoir au bout du fil ?"
+  },
+  {
+    "block_id": 23,
+    "original_block": "Yeah?",
+    "translated_block": "Euh ?"
+  },
+  {
+    "block_id": 24,
+    "original_block": "You need to figure this out.",
+    "translated_block": "Il faut que tu trouves une solution."
+  },
+  {
+    "block_id": 25,
+    "original_block": "Sir, I...",
+    "translated_block": "Monsieur, je..."
+  },
+  {
+    "block_id": 26,
+    "original_block": "That's the second load now\nthat's been light and over cut.",
+    "translated_block": "C’est déjà la deuxième fois  \nque tu me livres un truc trop léger et trop coupé."
+  },
+  {
+    "block_id": 27,
+    "original_block": "I'm aware.",
+    "translated_block": "Je suis au courant, t’inquiète."
+  },
+  {
+    "block_id": 28,
+    "original_block": "So fix it.",
+    "translated_block": "Alors, règle ça."
+  },
+  {
+    "block_id": 29,
+    "original_block": "Yes, sir. Uh...",
+    "translated_block": "Oui, monsieur. Euh..."
+  },
+  {
+    "block_id": 30,
+    "original_block": "This is your territory, it's your responsibility.",
+    "translated_block": "C'est ton territoire, alors c'est à toi d'en assumer la responsabilité."
+  },
+  {
+    "block_id": 31,
+    "original_block": "You know how they do this down south.",
+    "translated_block": "Tu sais comment ça tourne quand on est dans le sud."
+  },
+  {
+    "block_id": 32,
+    "original_block": "I do.",
+    "translated_block": "J'y vais."
+  },
+  {
+    "block_id": 33,
+    "original_block": "All right then we agree this is the last time.\nI'm sendin' somebody with you.\nI want you to accompany the load\nand I want you to fix this.",
+    "translated_block": "Bon, on est bien clairs, c’est la dernière fois.\nJ’envoie quelqu’un avec toi.\nJe veux que tu accompagnes le chargement\net que tu règles ça."
+  },
+  {
+    "block_id": 34,
+    "original_block": "Hello?",
+    "translated_block": "Allô ?"
+  },
+  {
+    "block_id": 35,
+    "original_block": "Hi.",
+    "translated_block": "Salut."
+  },
+  {
+    "block_id": 36,
+    "original_block": "Hi.",
+    "translated_block": "Bonjour."
+  },
+  {
+    "block_id": 37,
+    "original_block": "Hi.",
+    "translated_block": "Bonjour."
+  },
+  {
+    "block_id": 38,
+    "original_block": "You're wearing the necklace.\nAre you going somewhere?",
+    "translated_block": "Tu portes le collier.  \nTu vas quelque part ?"
+  },
+  {
+    "block_id": 39,
+    "original_block": "South?",
+    "translated_block": "Le sud, vraiment ?"
+  },
+  {
+    "block_id": 40,
+    "original_block": "Quality control.",
+    "translated_block": "Le contrôle qualité, tu sais…"
+  },
+  {
+    "block_id": 41,
+    "original_block": "You told me you were done with that.",
+    "translated_block": "Tu m'avais dit que c'était fini, pourtant t'as recommencé."
+  },
+  {
+    "block_id": 42,
+    "original_block": "There are some,\nadministrative issues I have to attend to.",
+    "translated_block": "Il y a, hum... certaines questions administratives auxquelles je dois, euh... m’occuper."
+  },
+  {
+    "block_id": 43,
+    "original_block": "And what do I do if something happens to you?",
+    "translated_block": "Et moi, qu’est-ce que je deviens si jamais il t’arrive quelque chose ?"
+  },
+  {
+    "block_id": 44,
+    "original_block": "Baby, nothing's gonna happen to me.",
+    "translated_block": "Chérie, t’inquiète pas, il va rien m’arriver."
+  },
+  {
+    "block_id": 45,
+    "original_block": "And if anything did, you're taken care of.",
+    "translated_block": "Et si jamais il devait arriver quoi que ce soit, tu peux être sûre qu’on s’occupera de toi."
+  },
+  {
+    "block_id": 46,
+    "original_block": "Hey daddy.",
+    "translated_block": "Coucou papa."
+  },
+  {
+    "block_id": 47,
+    "original_block": "Hey baby,\nlook at you.\nMm.\nMm, mm.",
+    "translated_block": "Salut bébé,  \nregarde-toi.  \nMmm.  \nMmm, mmm."
+  },
+  {
+    "block_id": 48,
+    "original_block": "Let's get this party started.",
+    "translated_block": "Allez, que la fête commence !"
+  },
+  {
+    "block_id": 49,
+    "original_block": "Oo, well that's what I'm talkin' about.\nUm,\nI'm not paying extra for that.\nCome on, let's take it in the back huh?",
+    "translated_block": "Oooh, là c’est exactement ce que je veux dire.\nEuh…\nJe ne vais pas lâcher un centime de plus pour ça.\nAllez, viens, on va régler ça derrière, hein ?"
+  },
+  {
+    "block_id": 50,
+    "original_block": "You're gonna take it in the back.",
+    "translated_block": "Alors, c’est vraiment toi qui vas te le prendre par-derrière."
+  },
+  {
+    "block_id": 51,
+    "original_block": "Mm hm, right after I finish settin' that pussy on fire.",
+    "translated_block": "Mm hm, juste après avoir foutu le feu à ta chatte."
+  },
+  {
+    "block_id": 52,
+    "original_block": "♪ Daylight come\n♪ Daylight go\n♪ How far will it reach",
+    "translated_block": "♪ La lumière vient  \n♪ La lumière s’efface  \n♪ Jusqu’où ira-t-elle"
+  },
+  {
+    "block_id": 53,
+    "original_block": "♪ Ain't nobody know\n♪ And when the dawn breaks",
+    "translated_block": "♪ Personne ne sait  \n♪ Et quand l’aube se brise"
+  },
+  {
+    "block_id": 54,
+    "original_block": "♪ The cradle will fall",
+    "translated_block": "♪ Le berceau va tomber"
+  },
+  {
+    "block_id": 55,
+    "original_block": "Who that?\nYeah,",
+    "translated_block": "Qui c’est ?\nOuais,"
+  },
+  {
+    "block_id": 56,
+    "original_block": "oh,",
+    "translated_block": "oh !"
+  },
+  {
+    "block_id": 57,
+    "original_block": "oh!",
+    "translated_block": "oh là là !"
+  },
+  {
+    "block_id": 58,
+    "original_block": "Pow, pow!",
+    "translated_block": "Pan, pan !"
+  },
+  {
+    "block_id": 59,
+    "original_block": "My man.\nThe man who knows who knows.",
+    "translated_block": "Mon gars.  \nCelui qui sait, sait."
+  },
+  {
+    "block_id": 60,
+    "original_block": "How you doing, how you doing?",
+    "translated_block": "Ça va, ça va ?  \nÇa va, ça va ?"
+  },
+  {
+    "block_id": 61,
+    "original_block": "Ice, all right.\nOh,",
+    "translated_block": "La came, c’est bon.  \nOh,"
+  },
+  {
+    "block_id": 62,
+    "original_block": "daytime party.",
+    "translated_block": "Ah, une petite « fête »... en plein après-midi."
+  },
+  {
+    "block_id": 63,
+    "original_block": "It is.\nHey look here.",
+    "translated_block": "C'est ça.\\nEh, écoute un peu."
+  },
+  {
+    "block_id": 64,
+    "original_block": "What do we got?",
+    "translated_block": "On a quoi, là ?"
+  },
+  {
+    "block_id": 65,
+    "original_block": "Should be doin' a run up north real soon,\nyou in?",
+    "translated_block": "On va bientôt faire un transport là-haut,  \ntu veux en être ?"
+  },
+  {
+    "block_id": 66,
+    "original_block": "Yeah, are you kiddin' man?\nI could use the scratch.",
+    "translated_block": "Bah évidemment, tu rigoles ou quoi mec ?  \nJ'ai grave besoin de thunes."
+  },
+  {
+    "block_id": 67,
+    "original_block": "All right,\nmm\nHelp yourself, the pile on the left.",
+    "translated_block": "D'accord,  \nmm  \nSers-toi, celle de gauche."
+  },
+  {
+    "block_id": 68,
+    "original_block": "Okay.\nNow I'm intrigued.\nWhat's the pile on the right?",
+    "translated_block": "D'accord.  \nLà, ça m’intrigue.  \nC’est quoi celle de droite ?"
+  },
+  {
+    "block_id": 69,
+    "original_block": "Mm,\na little experiment.",
+    "translated_block": "Mmm,\nune petite expérience."
+  },
+  {
+    "block_id": 70,
+    "original_block": "Oh yeah?",
+    "translated_block": "Ah ouais ?"
+  },
+  {
+    "block_id": 71,
+    "original_block": "Mm hm.",
+    "translated_block": "Mouais."
+  },
+  {
+    "block_id": 72,
+    "original_block": "Hoo!\nWhew!",
+    "translated_block": "Ouf !  \nFiou !"
+  },
+  {
+    "block_id": 73,
+    "original_block": "Yeah, you feel that kick?\nFeel that?",
+    "translated_block": "Ouais, tu sens la montée ?  \nTu la sens ?"
+  },
+  {
+    "block_id": 74,
+    "original_block": "I fuking',\nWhat are you cutting this shit with, man?",
+    "translated_block": "Putain,\nTu coupes cette merde avec quoi, mec ?"
+  },
+  {
+    "block_id": 75,
+    "original_block": "Mm, don't worry about it.\nIt's nice, right?",
+    "translated_block": "T'en fais pas.  \nC'est bon, hein ?"
+  },
+  {
+    "block_id": 76,
+    "original_block": "Mm hm.",
+    "translated_block": "Mouais."
+  },
+  {
+    "block_id": 77,
+    "original_block": "They fiendin' for it, they fiendin'.",
+    "translated_block": "Ils sont grave en manque, ils sont grave en manque."
+  },
+  {
+    "block_id": 78,
+    "original_block": "Okay, well, good to know.\nUh, young ladies?",
+    "translated_block": "D'accord, c'est bon à savoir.  \nEuh, les demoiselles ?"
+  },
+  {
+    "block_id": 79,
+    "original_block": "Uh, bitches in the back.",
+    "translated_block": "Euh, les garces au fond."
+  },
+  {
+    "block_id": 80,
+    "original_block": "Bitches in the back.\nIn the back.",
+    "translated_block": "Les connasses au fond.  \nAu fond."
+  },
+  {
+    "block_id": 81,
+    "original_block": "Bitches in the back!\nSave me some though.",
+    "translated_block": "Les pétasses à l’arrière !  \nGardez-m’en un peu, hein."
+  },
+  {
+    "block_id": 82,
+    "original_block": "Yeah, yeah",
+    "translated_block": "Ouais, ouais"
+  },
+  {
+    "block_id": 83,
+    "original_block": "God damn.",
+    "translated_block": "Putain, c'est bon."
+  },
+  {
+    "block_id": 84,
+    "original_block": "Oh.",
+    "translated_block": "Ah..."
+  },
+  {
+    "block_id": 85,
+    "original_block": "Oh, that's better.\nOh yeah baby.",
+    "translated_block": "Ah, ça c’est mieux.  \nOh ouais bébé."
+  },
+  {
+    "block_id": 86,
+    "original_block": "Fuck!",
+    "translated_block": "Putain !"
+  },
+  {
+    "block_id": 87,
+    "original_block": "Hey, what?",
+    "translated_block": "Hein, quoi ?"
+  },
+  {
+    "block_id": 88,
+    "original_block": "They're, they're...",
+    "translated_block": "Ils... ils sont..."
+  },
+  {
+    "block_id": 89,
+    "original_block": "What?",
+    "translated_block": "Quoi ?"
+  },
+  {
+    "block_id": 90,
+    "original_block": "They're fucking dead.\nThey OD'd, man.\nI was just about to fuck this girl.\nThese chicks,\nno, no, look, look, look.\nWhat is this?",
+    "translated_block": "Ils sont putain de morts.  \nIls ont fait une overdose, mec.  \nJ’allais justement baiser cette meuf.  \nCes gonzesses,  \nnon, non, regarde, regarde, regarde.  \nC’est quoi ce bordel ?"
+  },
+  {
+    "block_id": 91,
+    "original_block": "What the fuck?",
+    "translated_block": "Putain, mais c'est quoi ce bordel ?"
+  },
+  {
+    "block_id": 92,
+    "original_block": "Look, look, look\nWhat the fuck?",
+    "translated_block": "Regarde, regarde, regarde  \nPutain, mais c’est quoi ce bordel ?"
+  },
+  {
+    "block_id": 93,
+    "original_block": "Oh, shit man.",
+    "translated_block": "Putain, mec."
+  },
+  {
+    "block_id": 94,
+    "original_block": "Where do you find the fuckin' pills, man?",
+    "translated_block": "Où je peux trouver ces putains de pilules, mec ?"
+  },
+  {
+    "block_id": 95,
+    "original_block": "- Hold on, hold on, hold on.",
+    "translated_block": "- Attends, attends, attends."
+  },
+  {
+    "block_id": 96,
+    "original_block": "- Where do you find the pills?",
+    "translated_block": "- Où sont les médocs ? Où sont les médocs ?"
+  },
+  {
+    "block_id": 97,
+    "original_block": "Let me see.\nDamn.",
+    "translated_block": "Laisse-moi voir.\nZut."
+  },
+  {
+    "block_id": 98,
+    "original_block": "Fuck man.",
+    "translated_block": "Putain, mec."
+  },
+  {
+    "block_id": 99,
+    "original_block": "Unprofessional bitches gotta go and OD on me man,\nafter all the money I done fuckin' spent.",
+    "translated_block": "Putains d'incapables, fallait qu’elles se défoncent et me claquer une overdose,  \naprès tout le fric que j’ai foutu là-dedans."
+  },
+  {
+    "block_id": 100,
+    "original_block": "What the fuck?",
+    "translated_block": "Mais c’est quoi ce putain de bordel ?"
+  },
+  {
+    "block_id": 101,
+    "original_block": "Oh wait, wait, wait, wait, wait.\nShe's alive, she's alive.",
+    "translated_block": "Oh, attends, attends, attends, attends, attends.  \nElle est en vie, elle est en vie."
+  },
+  {
+    "block_id": 102,
+    "original_block": "So she's dead?",
+    "translated_block": "Donc… elle est morte ?"
+  },
+  {
+    "block_id": 103,
+    "original_block": "Yeah she's dead, but she's alive.\nThat means I just gotta get the cut right.",
+    "translated_block": "Ouais, elle est morte, mais elle est toujours là.  \nÇa veut juste dire qu'il faut que je trouve le bon dosage."
+  },
+  {
+    "block_id": 104,
+    "original_block": "What the fuck is in this shit, man?",
+    "translated_block": "Putain, c’est quoi qu’ils ont foutu dans cette merde, mec ?"
+  },
+  {
+    "block_id": 105,
+    "original_block": "Feel good though, right?",
+    "translated_block": "Tu kiffes, hein ?"
+  },
+  {
+    "block_id": 106,
+    "original_block": "I know but dude I feel like I'm fucking happy,\neven though it makes no fucking sense.",
+    "translated_block": "Je sais, mais mec, je me sens putain de heureux,  \nmême si ça n’a aucun putain de sens."
+  },
+  {
+    "block_id": 107,
+    "original_block": "- Exactly.",
+    "translated_block": "- Tout à fait."
+  },
+  {
+    "block_id": 108,
+    "original_block": "- I barely just did, i did a freeze.",
+    "translated_block": "- Je viens juste de le faire, j’ai tapé un freeze.\n- Je viens juste de le faire, j’ai tapé un freeze."
+  },
+  {
+    "block_id": 109,
+    "original_block": "This shit it the fucking bomb.\nIt is the fucking truth.\nI'm creatin' a whole new addict with this shit.\nNew profits, new markets, the whole shop.",
+    "translated_block": "Cette merde, c'est une putain de bombe.\nC'est la putain de vérité.\nJe suis en train de créer un tout nouvel accro avec cette merde.\nNouveaux profits, nouveaux marchés, toute la boutique."
+  },
+  {
+    "block_id": 110,
+    "original_block": "What are they saying about the shit down south?",
+    "translated_block": "Qu’est-ce qu’ils racontent sur la came dans le sud ?"
+  },
+  {
+    "block_id": 111,
+    "original_block": "They don't know down south and they don't need to know.\nThey don't need to know.",
+    "translated_block": "Dans le sud, ils ne savent rien, et ils n’ont pas besoin de savoir.  \nIls n’ont pas besoin de savoir."
+  },
+  {
+    "block_id": 112,
+    "original_block": "Yeah, yeah, yeah.",
+    "translated_block": "Ouais, ouais, ouais."
+  },
+  {
+    "block_id": 113,
+    "original_block": "Okay?",
+    "translated_block": "D'accord ?"
+  },
+  {
+    "block_id": 114,
+    "original_block": "Yeah, yeah.",
+    "translated_block": "Ouais, ouais."
+  },
+  {
+    "block_id": 115,
+    "original_block": "So you comin' on this next run with me.\nI cut you in on the end game.",
+    "translated_block": "Alors, tu viens avec moi sur le prochain coup.\nJe te file ta part quand tout sera bouclé."
+  },
+  {
+    "block_id": 116,
+    "original_block": "Come on.",
+    "translated_block": "Vas-y."
+  },
+  {
+    "block_id": 117,
+    "original_block": "I don't know man.",
+    "translated_block": "Je sais pas, franchement… mec."
+  },
+  {
+    "block_id": 118,
+    "original_block": "Ride with me on this.",
+    "translated_block": "Fais-moi confiance, viens avec moi dans cette aventure."
+  },
+  {
+    "block_id": 119,
+    "original_block": "These chicks don't look so hot.",
+    "translated_block": "Ces nanas ont pas l’air top."
+  },
+  {
+    "block_id": 120,
+    "original_block": "They don't look so, fuck these bitches, man.\nI'ma get the cut right.\nAnd we're gonna be straight, you understand?",
+    "translated_block": "Elles ont pas l’air si mal, on s’en fout de ces salopes, mec.  \nJ’vais faire la bonne coupe.  \nOn sera tranquilles, tu captes ?"
+  },
+  {
+    "block_id": 121,
+    "original_block": "I, I think, I think we should call an ambulance.",
+    "translated_block": "Je... Je crois, je crois qu'il faut appeler une ambulance."
+  },
+  {
+    "block_id": 122,
+    "original_block": "What?",
+    "translated_block": "Quoi ?"
+  },
+  {
+    "block_id": 123,
+    "original_block": "I think we should call an ambulance!",
+    "translated_block": "Il faut appeler une ambulance, vite !"
+  },
+  {
+    "block_id": 124,
+    "original_block": "Wait, wait, wait, wait, wait.\nWait, wait, wait, wait, wait, wait, wait, wait.",
+    "translated_block": "Attends, attends, attends, attends, attends !\nAttends, attends, attends, attends, attends, attends, attends, attends !"
+  },
+  {
+    "block_id": 125,
+    "original_block": "One's already dead.",
+    "translated_block": "Y en a déjà un qui est mort."
+  },
+  {
+    "block_id": 126,
+    "original_block": "Just let me talk to you for a minute, man.\nI need you to take them.",
+    "translated_block": "Laisse-moi juste te parler une minute, mec.  \nJ'ai besoin que tu t'occupes des corps."
+  },
+  {
+    "block_id": 127,
+    "original_block": "Oh, fuck no, they ain't my problem.",
+    "translated_block": "Oh, putain non, c’est pas mon problème."
+  },
+  {
+    "block_id": 128,
+    "original_block": "I understand, man.\nBut I'm fucking bizooted, man.\nI gotta go to my kids piano recital.\nI'm too fucked up to go!",
+    "translated_block": "Je comprends, mec.  \nMais là, je suis complètement foncedé, mec.  \nFaut que j’aille au récital de piano de mes gosses.  \nJe suis bien trop éclaté pour y aller !"
+  },
+  {
+    "block_id": 129,
+    "original_block": "Piano recital?\nWhat the fuck, man?",
+    "translated_block": "Un récital de piano ?  \nMais t’es sérieux, mec ?"
+  },
+  {
+    "block_id": 130,
+    "original_block": "I need you to take 'em.",
+    "translated_block": "J'ai besoin que tu t'en occupes."
+  },
+  {
+    "block_id": 131,
+    "original_block": "All right, calm the fuck down.\nAll right, if I do this,\nokay, and that's a big fuckin' if\nall right?\nYou're gonna have to pay,\nall right?\nBecause I mean, one of 'em's dying.",
+    "translated_block": "Bon, tu te calmes bordel.  \nBon, si je fais ça,  \nok, mais c’est vraiment un putain de gros si,  \nt’as compris ?  \nFaudra raquer,  \nc’est clair ?  \nParce que, sérieux, y en a un qui est en train de crever."
+  },
+  {
+    "block_id": 132,
+    "original_block": "All right.\nFive grand?\ntake care of it?\n2500 now,\n2500 on completion?",
+    "translated_block": "D’accord.  \nCinq mille ?  \nTu t’en occupes ?  \n2500 maintenant,  \n2500 à la fin ?"
+  },
+  {
+    "block_id": 133,
+    "original_block": "All right, all right, all right, all right.",
+    "translated_block": "D'accord, bon, d'accord, bon."
+  },
+  {
+    "block_id": 134,
+    "original_block": "Okay.",
+    "translated_block": "D’accord."
+  },
+  {
+    "block_id": 135,
+    "original_block": "Let's go, let's go, let's go.",
+    "translated_block": "Allez, allez, allez."
+  },
+  {
+    "block_id": 136,
+    "original_block": "Close your eyes while I talk to Peaches.",
+    "translated_block": "Ferme les yeux pendant que je parle à Peaches."
+  },
+  {
+    "block_id": 137,
+    "original_block": "What?",
+    "translated_block": "Hein ?"
+  },
+  {
+    "block_id": 138,
+    "original_block": "Close your eyes while I talk to Peaches.",
+    "translated_block": "Ferme les yeux pendant que je parle à Peaches."
+  },
+  {
+    "block_id": 139,
+    "original_block": "Why am I gonna close my eyes?",
+    "translated_block": "Mais pourquoi tu veux que je ferme les yeux ?"
+  },
+  {
+    "block_id": 140,
+    "original_block": "I asked you to close your eyes while I'm talking to Peaches.",
+    "translated_block": "Je t'ai demandé de fermer les yeux pendant que je parle à Peaches."
+  },
+  {
+    "block_id": 141,
+    "original_block": "I know where you keep your fuckin' stash, dude.",
+    "translated_block": "Je sais où tu planques ta putain de came, mec."
+  },
+  {
+    "block_id": 142,
+    "original_block": "I know you know, and I know that\nyou know that I know\nbut close your eyes",
+    "translated_block": "Je sais que tu sais, et je sais très bien  \nque tu sais que je sais  \nmais ferme les yeux"
+  },
+  {
+    "block_id": 143,
+    "original_block": "Okay, okay, okay.",
+    "translated_block": "D'accord, d'accord, d'accord."
+  },
+  {
+    "block_id": 144,
+    "original_block": "'cause I'm talkin' to Peaches.",
+    "translated_block": "parce que j'parle avec Peaches."
+  },
+  {
+    "block_id": 145,
+    "original_block": "All right, my eyes are closed.",
+    "translated_block": "Très bien, j’ai bien les yeux fermés."
+  },
+  {
+    "block_id": 146,
+    "original_block": "Thank you.",
+    "translated_block": "Je vous remercie."
+  },
+  {
+    "block_id": 147,
+    "original_block": "What's the difference?",
+    "translated_block": "C’est quoi la différence ?"
+  },
+  {
+    "block_id": 148,
+    "original_block": "- What you looking at?",
+    "translated_block": "- Tu mates quoi, toi ?"
+  },
+  {
+    "block_id": 149,
+    "original_block": "- All right.",
+    "translated_block": "- D'accord."
+  },
+  {
+    "block_id": 150,
+    "original_block": "Can I open my eyes?",
+    "translated_block": "Je peux ouvrir les yeux ?"
+  },
+  {
+    "block_id": 151,
+    "original_block": "Yes.",
+    "translated_block": "Oui."
+  },
+  {
+    "block_id": 152,
+    "original_block": "Oh, what a pleasant surprise.\nYou got a car?",
+    "translated_block": "Oh, ça alors, quelle bonne surprise.  \nT’as une bagnole ?"
+  },
+  {
+    "block_id": 153,
+    "original_block": "Oh, yeah,\ndown the street.",
+    "translated_block": "Ah ouais,  \njuste en bas de la rue."
+  }
+]

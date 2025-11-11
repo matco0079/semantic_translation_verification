@@ -2,6 +2,6 @@
 Translation Verification Utils Package
 """
 
-from .llm_interface import LLM
+from .llm_interface import LLMInterface
 
-__all__ = ['LLM']
+__all__ = ['LLMInterface']

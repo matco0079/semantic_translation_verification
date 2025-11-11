@@ -1,188 +1,226 @@
-# OpenAI-only LLM Interface Module for Translation Verification
-# Supports structured outputs for consistent JSON responses
+"""
+OpenAI LLM Interface with Pydantic Structured Output Support
+
+This module provides a clean interface to OpenAI's API with structured output capabilities
+using Pydantic models for type-safe, validated responses.
+"""
 
 import os
 import time
 import logging
+from typing import Optional, Type, TypeVar, Union, Any
 from openai import OpenAI
+from pydantic import BaseModel
 from dotenv import load_dotenv
-from typing import Optional, Dict, Any
+from utils.logger import get_logger
 
-class LLM:
+
+T = TypeVar('T', bound=BaseModel)
+
+
+class LLMInterface:
     """
-    A wrapper class for OpenAI API with structured output support.
-    Focused on translation verification tasks.
+    Clean OpenAI API wrapper with structured output support via Pydantic.
+    Focused on translation verification with type-safe responses.
     """
     
-    # Model configurations
     MODEL_CONFIGS = {
-        # GPT-5 models
-        "gpt-5": {"context": 1000000, "max_output": 100000},
-        "gpt-5-mini": {"context": 1000000, "max_output": 100000},
-        "gpt-5-nano": {"context": 1000000, "max_output": 100000},
-        "gpt-5-pro": {"context": 1000000, "max_output": 100000},
-        # OpenAI models
-        "o3": {"context": 200000, "max_output": 100000},
-        "o4": {"context": 200000, "max_output": 100000},
-        "gpt-4.1-2025-04-14": {"context": 1000000, "max_output": 32000},
-        "gpt-4o": {"context": 128000, "max_output": 16384},
-        "gpt-4o-mini": {"context": 128000, "max_output": 16384},
+        "gpt-5": {"context": 1000000, "max_output": 100000, "supports_structured": True},
+        "gpt-5-mini": {"context": 1000000, "max_output": 100000, "supports_structured": True},
+        "gpt-5-nano": {"context": 1000000, "max_output": 100000, "supports_structured": True},
+        "gpt-5-pro": {"context": 1000000, "max_output": 100000, "supports_structured": True},
+        "o3": {"context": 200000, "max_output": 100000, "supports_structured": True},
+        "o4": {"context": 200000, "max_output": 100000, "supports_structured": True},
+        "gpt-4.1-2025-04-14": {"context": 1000000, "max_output": 32000, "supports_structured": True},
+        "gpt-4o": {"context": 128000, "max_output": 16384, "supports_structured": True},
+        "gpt-4o-mini": {"context": 128000, "max_output": 16384, "supports_structured": True},
     }
 
-    def __init__(self, api_key=None, model_name="gpt-5", reasoning_effort=None):
+    def __init__(
+        self, 
+        model_name: str = "gpt-5", 
+        api_key: Optional[str] = None,
+        reasoning_effort: Optional[str] = None
+    ):
         """
-        Initialize an OpenAI client.
+        Initialize OpenAI client with structured output support.
         
         Args:
-            api_key: API key. If None, falls back to environment variables.
-            model_name: Specific model name. Defaults to "gpt-5".
-            reasoning_effort: Optional reasoning effort for reasoning models.
+            model_name: OpenAI model to use
+            api_key: Optional API key (defaults to environment variable)
+            reasoning_effort: Optional reasoning effort for reasoning models
         """
-        # Load environment variables
         load_dotenv()
         
-        # Initialize OpenAI client
-        self.client = OpenAI(api_key=api_key)
+        self.client = OpenAI(api_key=api_key or os.getenv("OPENAI_API_KEY"))
         self.model_name = model_name
         self.reasoning_effort = reasoning_effort
+        self.logger = get_logger('translation_verification.llm_interface')
         
-        self.conversation_history = []
-        self.system_message = None
-
-    def is_reasoning_model(self, model_name: str = None) -> bool:
-        """Check if the model is a reasoning model."""
-        model = model_name or self.model_name
+        if model_name not in self.MODEL_CONFIGS:
+            self.logger.warning(f"Model {model_name} not in known configs, using defaults")
+    
+    def is_reasoning_model(self) -> bool:
+        """Check if current model supports reasoning effort."""
         reasoning_patterns = ["o3", "o4", "gpt-5"]
-        return any(pattern in model.lower() for pattern in reasoning_patterns)
-
-    def reset_conversation(self):
-        """Clear conversation history and system message."""
-        self.conversation_history = []
-        self.system_message = None
-
-    def add_message(self, role, content):
-        """Add a message to the conversation."""
-        if role == "system":
-            self.system_message = content
-        elif role in ["user", "assistant"]:
-            self.conversation_history.append({"role": role, "content": content})
-
-    def chat(self, user_input, *, system_input=None, temperature=1.0, operation_type="chat"):
+        return any(pattern in self.model_name.lower() for pattern in reasoning_patterns)
+    
+    def generate_structured(
+        self,
+        prompt: str,
+        response_model: Type[T],
+        system_prompt: Optional[str] = None,
+        temperature: float = 1.0,
+        max_retries: int = 3,
+        **kwargs
+    ) -> T:
         """
-        Main inference call.
+        Generate a structured response using OpenAI's beta.chat.completions.parse().
         
         Args:
-            user_input: The user's message.
-            system_input: Optional system message for this turn.
-            temperature: Sampling temperature. Defaults to 1.0.
-            operation_type: Type of operation for logging.
+            prompt: User prompt
+            response_model: Pydantic model class for response structure
+            system_prompt: Optional system message
+            temperature: Sampling temperature (ignored for GPT-5 models)
+            max_retries: Number of retries for failed requests
+            **kwargs: Additional parameters for the API call
             
         Returns:
-            Assistant's text response.
+            Parsed Pydantic model instance
         """
-        if system_input is not None:
-            self.system_message = system_input
-
-        self.add_message("user", user_input)
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
         
-        assistant_response_text = ""
+        request_params = {
+            "model": self.model_name,
+            "messages": messages,
+            "response_format": response_model,
+        }
         
-        # Get logger instance
-        from utils.logger import get_logger
-        logger = get_logger('translation_verification.llm_interface')
+        # Add temperature only if not GPT-5
+        if "gpt-5" not in self.model_name.lower():
+            request_params["temperature"] = temperature
         
-        # Log the API call
-        logger.info("="*60)
-        logger.info(f"LLM API CALL - {operation_type}")
-        logger.info(f"Model: {self.model_name}")
-        logger.info(f"Temperature: {temperature}")
+        # Add reasoning effort for reasoning models
+        if self.is_reasoning_model() and self.reasoning_effort:
+            request_params["reasoning_effort"] = self.reasoning_effort
         
+        # Add any additional parameters
+        request_params.update(kwargs)
+        
+        # Log the request
+        self.logger.info("="*60)
+        self.logger.info("LLM STRUCTURED API CALL")
+        self.logger.info(f"Model: {self.model_name}")
+        self.logger.info(f"Response Model: {response_model.__name__}")
+        if "gpt-5" not in self.model_name.lower():
+            self.logger.info(f"Temperature: {temperature}")
         if self.reasoning_effort:
-            logger.info(f"Reasoning Effort: {self.reasoning_effort}")
+            self.logger.info(f"Reasoning Effort: {self.reasoning_effort}")
         
-        # Log prompt details
-        prompt_length = len(user_input)
-        logger.info(f"Prompt Length: {prompt_length} characters")
+        prompt_preview = prompt[:400] + "..." if len(prompt) > 400 else prompt
+        self.logger.info(f"Prompt Preview: {prompt_preview}")
+        self.logger.info("="*60)
         
-        if logger.isEnabledFor(logging.DEBUG):
-            # Log full prompt in debug mode (up to 3000 chars)
-            truncated_prompt = user_input[:3000] + "\n...TRUNCATED..." if len(user_input) > 3000 else user_input
-            logger.debug(f"Full Prompt:\n{truncated_prompt}")
-            if system_input:
-                logger.debug(f"System Message: {system_input}")
-        else:
-            # Log preview in info mode
-            truncated_prompt = user_input[:400] + "..." if len(user_input) > 400 else user_input
-            logger.info(f"Prompt Preview: {truncated_prompt}")
-        
-        logger.info("Sending request...")
-        logger.info("="*60)
-        
-        # Track timing
         start_time = time.time()
-
-        try:
-            # Build messages for API
-            messages = []
-            if self.system_message:
-                messages.append({"role": "system", "content": self.system_message})
-            messages.extend(self.conversation_history)
-            
-            request_payload = {
-                "model": self.model_name,
-                "messages": messages,
-                "temperature": temperature
-            }
-            
-            # Add reasoning_effort for reasoning models
-            if self.is_reasoning_model() and self.reasoning_effort:
-                request_payload["reasoning_effort"] = self.reasoning_effort
-            
-            response = self.client.chat.completions.create(**request_payload)
-            assistant_response_text = response.choices[0].message.content
-
-            self.add_message("assistant", assistant_response_text)
-            
-            # Log the response
-            elapsed_time = time.time() - start_time
-            logger.info("="*60)
-            logger.info(f"LLM API RESPONSE - {operation_type}")
-            logger.info(f"Response Time: {elapsed_time:.2f}s")
-            logger.info(f"Response Length: {len(assistant_response_text)} characters")
-            
-            if logger.isEnabledFor(logging.DEBUG):
-                # Log full response in debug mode (up to 3000 chars)
-                truncated_response = assistant_response_text[:3000] + "\n...TRUNCATED..." if len(assistant_response_text) > 3000 else assistant_response_text
-                logger.debug(f"Full Response:\n{truncated_response}")
-            else:
-                # Log preview in info mode
-                if len(assistant_response_text) > 500:
-                    truncated_response = assistant_response_text[:500] + "..."
-                    logger.info(f"Response Preview: {truncated_response}")
-                else:
-                    logger.info(f"Response: {assistant_response_text}")
-            
-            logger.info("="*60)
-
-        except Exception as e:
-            # Log the error
-            elapsed_time = time.time() - start_time
-            logger.error("="*60)
-            logger.error(f"LLM API ERROR - {operation_type}")
-            logger.error(f"Model: {self.model_name}")
-            logger.error(f"Error after {elapsed_time:.2f}s: {str(e)}")
-            logger.error(f"Error Type: {type(e).__name__}")
-            
-            if logger.isEnabledFor(logging.DEBUG):
-                import traceback
-                logger.debug("Full Traceback:")
-                logger.debug(traceback.format_exc())
-            
-            logger.error("="*60)
-            
-            error_message = f"Error during OpenAI API call: {e}"
-            print(error_message)
-            assistant_response_text = error_message
+        last_error = None
         
-        self.reset_conversation()
-        return assistant_response_text
+        for attempt in range(max_retries):
+            try:
+                # Use the parse method for structured output
+                response = self.client.beta.chat.completions.parse(
+                    **request_params
+                )
+                
+                # Extract the parsed content
+                parsed_response = response.choices[0].message.parsed
+                
+                # Log success
+                elapsed_time = time.time() - start_time
+                self.logger.info("="*60)
+                self.logger.info("LLM STRUCTURED API RESPONSE")
+                self.logger.info(f"Response Time: {elapsed_time:.2f}s")
+                self.logger.info(f"Response Model: {type(parsed_response).__name__}")
+                
+                # Log a summary of the response
+                if hasattr(parsed_response, 'fixes'):
+                    self.logger.info(f"Fixes Found: {len(parsed_response.fixes)}")
+                
+                self.logger.info("="*60)
+                
+                return parsed_response
+                
+            except Exception as e:
+                last_error = e
+                self.logger.warning(f"Attempt {attempt + 1} failed: {str(e)}")
+                
+                if attempt < max_retries - 1:
+                    wait_time = 2 ** attempt
+                    self.logger.info(f"Retrying in {wait_time} seconds...")
+                    time.sleep(wait_time)
+        
+        # All retries failed
+        elapsed_time = time.time() - start_time
+        self.logger.error("="*60)
+        self.logger.error("LLM STRUCTURED API ERROR")
+        self.logger.error(f"All {max_retries} attempts failed after {elapsed_time:.2f}s")
+        self.logger.error(f"Last Error: {str(last_error)}")
+        self.logger.error("="*60)
+        
+        raise last_error or Exception("All retry attempts failed")
+    
+    def generate_text(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        temperature: float = 1.0,
+        **kwargs
+    ) -> str:
+        """
+        Generate a text response (fallback for non-structured outputs).
+        
+        Args:
+            prompt: User prompt
+            system_prompt: Optional system message
+            temperature: Sampling temperature
+            **kwargs: Additional parameters
+            
+        Returns:
+            Text response
+        """
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
+        
+        request_params = {
+            "model": self.model_name,
+            "messages": messages,
+        }
+        
+        # Add temperature only if not GPT-5
+        if "gpt-5" not in self.model_name.lower():
+            request_params["temperature"] = temperature
+        
+        # Add reasoning effort for reasoning models
+        if self.is_reasoning_model() and self.reasoning_effort:
+            request_params["reasoning_effort"] = self.reasoning_effort
+        
+        request_params.update(kwargs)
+        
+        response = self.client.chat.completions.create(**request_params)
+        return response.choices[0].message.content
+    
+    def estimate_tokens(self, text: str) -> int:
+        """
+        Rough estimation of token count.
+        
+        Args:
+            text: Text to estimate tokens for
+            
+        Returns:
+            Estimated token count
+        """
+        return len(text) // 4

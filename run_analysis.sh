@@ -12,6 +12,7 @@ MODEL="gpt-4.1-2025-04-14"
 TEMP="0.7"
 REASONING="medium"
 OUTPUT_DIR="data/output"
+PASSES="1"
 
 # Parse command line arguments
 if [ $# -eq 0 ]; then
@@ -26,12 +27,14 @@ if [ $# -eq 0 ]; then
     echo "                       Options: gpt-4.1-2025-04-14, gpt-5, gpt-5-mini, gpt-5-nano"
     echo "  --temp TEMP          Temperature (default: 0.7)"
     echo "  --reasoning LEVEL    Reasoning level: none, minimal, low, medium, high (default: medium)"
+    echo "  --passes NUM         Number of verification passes (default: 1, max: 10)"
     echo "  --output-dir DIR     Output directory (default: data/output)"
     echo "  --help               Show this help message"
     echo ""
     echo "Examples:"
     echo "  ./run_analysis.sh data/input/sample.json"
     echo "  ./run_analysis.sh data/input/sample.json --model gpt-5 --reasoning high"
+    echo "  ./run_analysis.sh data/input/sample.json --passes 3 --model gpt-5"
     echo "  ./run_analysis.sh data/input/sample.json --temp 0.5 --reasoning low"
     exit 1
 fi
@@ -57,6 +60,10 @@ while [[ $# -gt 0 ]]; do
             REASONING="$2"
             shift 2
             ;;
+        --passes)
+            PASSES="$2"
+            shift 2
+            ;;
         --output-dir)
             OUTPUT_DIR="$2"
             shift 2
@@ -72,11 +79,13 @@ while [[ $# -gt 0 ]]; do
             echo "                       Options: gpt-4.1-2025-04-14, gpt-5, gpt-5-mini, gpt-5-nano"
             echo "  --temp TEMP          Temperature (default: 0.7)"
             echo "  --reasoning LEVEL    Reasoning level: none, minimal, low, medium, high (default: medium)"
+            echo "  --passes NUM         Number of verification passes (default: 1, max: 10)"
             echo "  --output-dir DIR     Output directory (default: data/output)"
             echo ""
             echo "Examples:"
             echo "  ./run_analysis.sh data/input/sample.json"
             echo "  ./run_analysis.sh data/input/sample.json --model gpt-5 --reasoning high"
+            echo "  ./run_analysis.sh data/input/sample.json --passes 3 --model gpt-5"
             exit 0
             ;;
         *)
@@ -111,6 +120,7 @@ echo "  Input: $INPUT"
 echo "  Model: $MODEL"
 echo "  Temperature: $TEMP"
 echo "  Reasoning: $REASONING"
+echo "  Passes: $PASSES"
 echo "  Output Dir: $OUTPUT_DIR"
 echo ""
 echo "Starting analysis..."
@@ -121,6 +131,7 @@ python analyze_translation.py \
     --model "$MODEL" \
     --temperature "$TEMP" \
     --reasoning "$REASONING" \
+    --passes "$PASSES" \
     --output-dir "$OUTPUT_DIR"
 
 echo ""

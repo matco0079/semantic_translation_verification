@@ -1,25 +1,30 @@
-#!/usr/bin/env python3
 """
-Fix Applicator Module
+Fix Applicator Module with Pydantic Support
 
-Programmatically applies translation fixes to create corrected translations.
-No LLM calls - pure Python JSON manipulation.
+Applies translation fixes using Pydantic models for type-safe data handling.
 """
 
-import json
-from typing import List, Dict, Any, Tuple, Optional
-from pathlib import Path
+from typing import List, Dict, Any
 from datetime import datetime
-import copy
+from models import (
+    TranslationBlock,
+    TranslationFix,
+    CorrectedBlock,
+    CorrectedTranslationMinimal,
+    FixCategory
+)
+from utils.logger import get_logger
 
 
 class FixApplicator:
     """
-    Applies translation fixes programmatically to create corrected translations.
-    Preserves original structure and adds metadata about changes.
+    Applies translation fixes using Pydantic models for type safety.
+    Creates corrected translations with full metadata tracking.
     """
     
     def __init__(self):
+        """Initialize the FixApplicator."""
+        self.logger = get_logger('translation_verification.fix_applicator')
         self.application_stats = {
             'total_blocks': 0,
             'fixes_applied': 0,
@@ -27,262 +32,151 @@ class FixApplicator:
             'categories_fixed': {}
         }
     
-    def apply_fixes(self, integrated_data: List[Dict], fixes_list: List[Dict], 
-                   preserve_original: bool = True) -> List[Dict]:
+    def apply_fixes(
+        self,
+        integrated_data: List[Dict[str, Any]],
+        fixes: List[TranslationFix],
+        preserve_original: bool = True
+    ) -> List[CorrectedBlock]:
         """
-        Apply fixes to integrated data while preserving unchanged blocks.
+        Apply fixes to translation blocks using Pydantic models.
         
         Args:
-            integrated_data: Integrated JSON with block_id, original_block, translated_block
-            fixes_list: List of fixes to apply
-            preserve_original: If True, keeps original translation in metadata
-        
+            integrated_data: Original integrated data (list of dicts)
+            fixes: List of TranslationFix objects to apply
+            preserve_original: Whether to preserve original translations in metadata
+            
         Returns:
-            Corrected integrated data with fixes applied and metadata
+            List of CorrectedBlock objects with fixes applied
         """
-        # Create fixes dictionary indexed by block_id for O(1) lookup
-        fixes_dict = {}
-        for fix in fixes_list:
-            fixes_dict[fix['block_id']] = {
-                'fix': fix['fix'],
-                'reason': fix['reason'],
-                'category': fix.get('category', 'unspecified')
-            }
+        self.logger.info(f"Applying {len(fixes)} fixes to {len(integrated_data)} blocks")
         
-        # Create new integrated data with fixes applied
-        corrected_data = []
+        # Create a mapping of block_id to fixes for efficient lookup
+        fixes_map = {fix.block_id: fix for fix in fixes}
         
-        for block in integrated_data:
-            block_id = block['block_id']
+        # Process each block
+        corrected_blocks = []
+        fixes_applied = 0
+        blocks_unchanged = 0
+        categories_fixed = {}
+        
+        for item in integrated_data:
+            block_id = item['block_id']
             
-            # Deep copy to avoid modifying original
-            corrected_block = copy.deepcopy(block)
-            
-            if block_id in fixes_dict:
+            if block_id in fixes_map:
                 # Apply fix
-                fix_info = fixes_dict[block_id]
+                fix = fixes_map[block_id]
                 
-                if preserve_original:
-                    # Store original translation before applying fix
-                    corrected_block['original_translation'] = block.get('translated_block', '')
+                corrected_block = CorrectedBlock(
+                    block_id=block_id,
+                    original_block=item['original_block'],
+                    translated_block=fix.fix,  # Use the fixed translation
+                    original_translation=item['translated_block'] if preserve_original else None,
+                    fix_applied=True,
+                    fix_reason=fix.reason,
+                    fix_category=fix.category,
+                    quality_status="fixed",
+                    fix_timestamp=datetime.now()
+                )
                 
-                # Apply the fix
-                corrected_block['translated_block'] = fix_info['fix']
+                fixes_applied += 1
                 
-                # Add metadata about the fix
-                corrected_block['fix_applied'] = True
-                corrected_block['fix_reason'] = fix_info['reason']
-                corrected_block['fix_category'] = fix_info['category']
-                corrected_block['fix_timestamp'] = datetime.now().isoformat()
+                # Track category
+                category = fix.category
+                if category not in categories_fixed:
+                    categories_fixed[category] = 0
+                categories_fixed[category] += 1
                 
-                # Update statistics
-                self.application_stats['fixes_applied'] += 1
-                category = fix_info['category']
-                if category not in self.application_stats['categories_fixed']:
-                    self.application_stats['categories_fixed'][category] = 0
-                self.application_stats['categories_fixed'][category] += 1
+                self.logger.debug(f"Applied fix to block {block_id}: {fix.category}")
                 
             else:
-                # No fix needed - block remains unchanged
-                corrected_block['fix_applied'] = False
-                corrected_block['quality_status'] = 'acceptable'
+                # No fix needed
+                corrected_block = CorrectedBlock(
+                    block_id=block_id,
+                    original_block=item['original_block'],
+                    translated_block=item['translated_block'],
+                    original_translation=None,
+                    fix_applied=False,
+                    fix_reason=None,
+                    fix_category=None,
+                    quality_status="acceptable",
+                    fix_timestamp=None
+                )
                 
-                self.application_stats['blocks_unchanged'] += 1
+                blocks_unchanged += 1
             
-            corrected_data.append(corrected_block)
+            corrected_blocks.append(corrected_block)
         
-        self.application_stats['total_blocks'] = len(corrected_data)
-        
-        return corrected_data
-    
-    def generate_diff_summary(self, original: List[Dict], corrected: List[Dict]) -> Dict:
-        """
-        Generate a detailed summary of changes made.
-        
-        Args:
-            original: Original translation
-            corrected: Corrected translation with fixes
-        
-        Returns:
-            Dictionary containing diff summary and statistics
-        """
-        summary = {
-            'timestamp': datetime.now().isoformat(),
-            'total_blocks': len(original),
-            'blocks_modified': 0,
-            'blocks_unchanged': 0,
-            'changes': [],
-            'statistics': {}
+        # Update statistics
+        self.application_stats = {
+            'total_blocks': len(corrected_blocks),
+            'fixes_applied': fixes_applied,
+            'blocks_unchanged': blocks_unchanged,
+            'categories_fixed': categories_fixed
         }
         
-        # Compare blocks
-        for orig_block, corr_block in zip(original, corrected):
-            if corr_block.get('fix_applied', False):
-                summary['blocks_modified'] += 1
-                
-                change = {
-                    'block_id': orig_block['block_id'],
-                    'original': orig_block.get('translated_block', ''),
-                    'corrected': corr_block.get('translated_block', ''),
-                    'reason': corr_block.get('fix_reason', 'No reason provided'),
-                    'category': corr_block.get('fix_category', 'unspecified')
-                }
-                summary['changes'].append(change)
-            else:
-                summary['blocks_unchanged'] += 1
+        self.logger.info(f"Fix application complete: {fixes_applied} fixes applied, {blocks_unchanged} unchanged")
         
-        # Calculate statistics
-        if summary['total_blocks'] > 0:
-            summary['statistics']['modification_rate'] = (
-                summary['blocks_modified'] / summary['total_blocks'] * 100
-            )
-        else:
-            summary['statistics']['modification_rate'] = 0
+        return corrected_blocks
+    
+    def create_minimal_output(self, corrected_blocks: List[CorrectedBlock]) -> Dict[str, Any]:
+        """
+        Create minimal output format with only block_id and translated_block.
         
-        # Category breakdown
-        category_counts = {}
-        for change in summary['changes']:
-            cat = change['category']
-            if cat not in category_counts:
-                category_counts[cat] = 0
-            category_counts[cat] += 1
-        summary['statistics']['categories'] = category_counts
+        Args:
+            corrected_blocks: List of CorrectedBlock objects
+            
+        Returns:
+            Dictionary with minimal corrected translation data
+        """
+        minimal = CorrectedTranslationMinimal.from_corrected_blocks(corrected_blocks)
+        return minimal.model_dump()
+    
+    def get_application_stats(self) -> Dict[str, Any]:
+        """
+        Get statistics about the fix application process.
+        
+        Returns:
+            Dictionary with application statistics
+        """
+        return self.application_stats.copy()
+    
+    def generate_diff_summary(
+        self,
+        corrected_blocks: List[CorrectedBlock]
+    ) -> Dict[str, Any]:
+        """
+        Generate a summary of changes made.
+        
+        Args:
+            corrected_blocks: List of CorrectedBlock objects
+            
+        Returns:
+            Dictionary with diff summary
+        """
+        fixed_blocks = [b for b in corrected_blocks if b.fix_applied]
+        
+        summary = {
+            'total_changes': len(fixed_blocks),
+            'changes_by_category': {},
+            'sample_changes': []
+        }
+        
+        # Count by category
+        for block in fixed_blocks:
+            category = block.fix_category.value if block.fix_category else "unknown"
+            if category not in summary['changes_by_category']:
+                summary['changes_by_category'][category] = 0
+            summary['changes_by_category'][category] += 1
+        
+        # Add sample changes (first 5)
+        for block in fixed_blocks[:5]:
+            summary['sample_changes'].append({
+                'block_id': block.block_id,
+                'original': block.original_translation,
+                'fixed': block.translated_block,
+                'reason': block.fix_reason,
+                'category': block.fix_category.value if block.fix_category else "unknown"
+            })
         
         return summary
-    
-    def create_minimal_output(self, corrected_data: List[Dict]) -> List[Dict]:
-        """
-        Create a minimal integrated JSON output preserving the original structure.
-        Removes metadata but keeps block_id, original_block, translated_block.
-        
-        Args:
-            corrected_data: Full corrected data with metadata
-        
-        Returns:
-            Minimal integrated JSON structure
-        """
-        minimal = []
-        for block in corrected_data:
-            minimal.append({
-                'block_id': block['block_id'],
-                'original_block': block.get('original_block', ''),
-                'translated_block': block['translated_block']
-            })
-        return minimal
-    
-    def merge_fixes_from_multiple_analyses(self, *fix_lists: List[Dict]) -> List[Dict]:
-        """
-        Merge fixes from multiple analysis runs, handling conflicts.
-        Later fixes override earlier ones for the same block_id.
-        
-        Args:
-            *fix_lists: Variable number of fix lists to merge
-        
-        Returns:
-            Merged list of fixes with conflicts resolved
-        """
-        merged_fixes = {}
-        
-        for fix_list in fix_lists:
-            for fix in fix_list:
-                block_id = fix['block_id']
-                # Later fixes override earlier ones
-                merged_fixes[block_id] = fix
-        
-        return list(merged_fixes.values())
-    
-    def validate_fixes(self, integrated_data: List[Dict], fixes_list: List[Dict]) -> Tuple[bool, List[str]]:
-        """
-        Validate that fixes can be applied safely.
-        
-        Args:
-            integrated_data: Integrated data
-            fixes_list: Proposed fixes
-        
-        Returns:
-            Tuple of (is_valid, list_of_issues)
-        """
-        issues = []
-        
-        # Check for block_id existence
-        data_ids = {block['block_id'] for block in integrated_data}
-        
-        for fix in fixes_list:
-            if fix['block_id'] not in data_ids:
-                issues.append(f"Block ID {fix['block_id']} not found in data")
-            
-            if not fix.get('fix'):
-                issues.append(f"Empty fix for block ID {fix['block_id']}")
-            
-            if len(fix.get('fix', '')) > 1000:
-                issues.append(f"Fix too long for block ID {fix['block_id']} (>1000 chars)")
-        
-        # Check for duplicate fixes for same block
-        fix_ids = [fix['block_id'] for fix in fixes_list]
-        duplicates = set([x for x in fix_ids if fix_ids.count(x) > 1])
-        if duplicates:
-            issues.append(f"Duplicate fixes for blocks: {duplicates}")
-        
-        is_valid = len(issues) == 0
-        return is_valid, issues
-    
-    def save_corrected_translation(self, corrected: List[Dict], output_path: str, 
-                                  minimal: bool = False) -> str:
-        """
-        Save corrected translation to file.
-        
-        Args:
-            corrected: Corrected translation data
-            output_path: Path to save the file
-            minimal: If True, saves minimal format; if False, saves with metadata
-        
-        Returns:
-            Path where file was saved
-        """
-        output_path = Path(output_path)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        
-        if minimal:
-            data_to_save = self.create_minimal_output(corrected)
-        else:
-            data_to_save = corrected
-        
-        with open(output_path, 'w', encoding='utf-8') as f:
-            json.dump(data_to_save, f, ensure_ascii=False, indent=2)
-        
-        return str(output_path)
-    
-    def generate_fix_report(self) -> str:
-        """
-        Generate a human-readable report of fix application.
-        
-        Returns:
-            Formatted string report
-        """
-        report = []
-        report.append("=" * 60)
-        report.append("FIX APPLICATION REPORT")
-        report.append("=" * 60)
-        report.append(f"Timestamp: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-        report.append("")
-        
-        report.append("STATISTICS:")
-        report.append(f"  Total blocks: {self.application_stats['total_blocks']}")
-        report.append(f"  Fixes applied: {self.application_stats['fixes_applied']}")
-        report.append(f"  Blocks unchanged: {self.application_stats['blocks_unchanged']}")
-        
-        if self.application_stats['total_blocks'] > 0:
-            fix_rate = (self.application_stats['fixes_applied'] / 
-                       self.application_stats['total_blocks'] * 100)
-            report.append(f"  Fix rate: {fix_rate:.1f}%")
-        
-        if self.application_stats['categories_fixed']:
-            report.append("")
-            report.append("FIXES BY CATEGORY:")
-            for category, count in sorted(self.application_stats['categories_fixed'].items()):
-                report.append(f"  {category}: {count}")
-        
-        report.append("")
-        report.append("=" * 60)
-        
-        return "\n".join(report)
